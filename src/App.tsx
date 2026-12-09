@@ -58,6 +58,7 @@ export default function App() {
   const [activeModal, setActiveModal] = useState<'instagram' | 'websites' | null>(null);
   const [selectedWebsiteIdx, setSelectedWebsiteIdx] = useState(0);
   const [iframeLoading, setIframeLoading] = useState(true);
+  const [mobileSkillTab, setMobileSkillTab] = useState<'skills' | 'tools' | 'credentials'>('skills');
 
   const openModal = (modal: 'instagram' | 'websites') => {
     if (modal === 'websites') {
@@ -305,7 +306,7 @@ export default function App() {
       >
         {/* 1. Base Image (z-10) */}
         <div
-          className="absolute inset-0 z-10 bg-center bg-cover bg-no-repeat hero-zoom"
+          className="absolute inset-0 z-10 bg-[center_18%] sm:bg-center bg-cover bg-no-repeat hero-zoom"
           style={{ backgroundImage: "url('./images/base_image1.jpeg')" }}
         />
 
@@ -317,9 +318,15 @@ export default function App() {
           radius={SPOTLIGHT_R}
         />
 
+        {/* 2b. Subtle Dark-Rose Gradient Scrim for Mobile & White-Blazer Legibility (z-40) */}
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 z-40 pointer-events-none bg-gradient-to-t from-black/80 via-black/35 to-black/20 sm:from-black/50 sm:via-transparent sm:to-transparent"
+        />
+
         {/* 3. Hero Heading (z-50) */}
         <div className="absolute top-1/2 -translate-y-1/2 flex flex-col items-start text-left pointer-events-none left-5 right-5 sm:left-[48px] sm:right-auto lg:left-[80px] z-50">
-          <h1 className="text-white leading-[0.95] drop-shadow-[0_4px_28px_rgba(0,0,0,0.45)]">
+          <h1 className="text-white leading-[0.95] drop-shadow-[0_4px_28px_rgba(0,0,0,0.65)]">
             <span
               className="block font-playfair italic font-normal text-4xl xs:text-5xl sm:text-6xl md:text-7xl lg:text-8xl hero-anim hero-reveal"
               style={{ letterSpacing: '-0.05em', animationDelay: '0.25s' }}
@@ -334,7 +341,7 @@ export default function App() {
             </span>
           </h1>
           <p
-            className="font-playfair italic text-pink-100 text-base sm:text-lg md:text-xl mt-3 sm:mt-4 hero-anim hero-reveal drop-shadow-[0_2px_16px_rgba(0,0,0,0.5)]"
+            className="font-playfair italic text-pink-50 text-base sm:text-lg md:text-xl mt-3 sm:mt-4 hero-anim hero-reveal drop-shadow-[0_2px_10px_rgba(0,0,0,0.85)]"
             style={{ letterSpacing: '-0.02em', animationDelay: '0.58s' }}
           >
             {RESUME_DATA.title}
@@ -379,7 +386,7 @@ export default function App() {
         {/* 1. About & Personal Strengths (#about) — Warm Crisp White */}
         <section
           id="about"
-          className="relative overflow-hidden bg-[#FFFDFD] scroll-mt-24 pt-24 sm:pt-28 pb-20 sm:pb-28 px-5 sm:px-8 border-t border-pink-100"
+          className="relative overflow-hidden bg-[#FFFDFD] scroll-mt-20 sm:scroll-mt-24 py-10 px-4 sm:py-20 sm:px-8 border-t border-pink-100"
         >
           <div
             aria-hidden="true"
@@ -388,11 +395,11 @@ export default function App() {
 
           <div className="max-w-6xl mx-auto relative">
             {/* Quick-Jump CTA Button Right Above About Me */}
-            <div className="flex justify-center mb-12 sm:mb-14">
+            <div className="flex justify-center mb-8 sm:mb-12">
               <button
                 type="button"
                 onClick={() => scrollToSection('#projects')}
-                className="inline-flex items-center gap-2.5 px-6 py-3 rounded-full bg-gradient-to-r from-pink-600 to-rose-500 text-white text-sm sm:text-base font-semibold shadow-lg shadow-pink-500/25 hover:scale-[1.02] active:scale-[0.98] transition-all"
+                className="inline-flex items-center gap-2.5 px-5 sm:px-6 py-2.5 sm:py-3 rounded-full bg-gradient-to-r from-pink-600 to-rose-500 text-white text-sm sm:text-base font-semibold shadow-lg shadow-pink-500/25 hover:scale-[1.02] active:scale-[0.98] transition-all"
               >
                 <Sparkles className="w-4 h-4 shrink-0" />
                 <span>Explore Client Work</span>
@@ -400,24 +407,93 @@ export default function App() {
               </button>
             </div>
 
-            <div className="flex flex-col md:flex-row md:items-end justify-between gap-5 mb-12">
+            <div className="flex flex-col md:flex-row md:items-end justify-between gap-3 sm:gap-5 mb-6 sm:mb-12">
               <div>
-                <span className="inline-flex items-center gap-2 bg-pink-100/80 text-pink-700 border border-pink-200 rounded-full px-3.5 py-1 text-xs font-semibold uppercase tracking-wider mb-4">
+                <span className="inline-flex items-center gap-2 bg-pink-100/80 text-pink-700 border border-pink-200 rounded-full px-3.5 py-1 text-xs font-semibold uppercase tracking-wider mb-3 sm:mb-4">
                   <User className="w-3.5 h-3.5" />
                   01 / Profile Overview
                 </span>
-                <h2 className="text-3xl sm:text-4xl lg:text-5xl font-semibold tracking-tight text-zinc-900">
+                <h2 className="text-2xl sm:text-4xl lg:text-5xl font-semibold tracking-tight text-zinc-900">
                   <span className="font-playfair italic font-normal text-pink-600">About</span> Me
                 </h2>
               </div>
 
-              <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-pink-50 border border-pink-200/80 text-sm text-pink-800 w-fit">
-                <MapPin className="w-4 h-4 text-pink-600 shrink-0" />
+              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 sm:px-4 sm:py-2 rounded-full bg-pink-50 border border-pink-200/80 text-xs sm:text-sm text-pink-800 w-fit">
+                <MapPin className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-pink-600 shrink-0" />
                 <span>{RESUME_DATA.location}</span>
               </div>
             </div>
 
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
+            {/* Mobile & Tablet Unified Compact Bento Card (< lg) */}
+            <div className="lg:hidden rounded-2xl bg-white border border-pink-200/70 shadow-[0_10px_40px_-15px_rgba(219,39,119,0.12)] p-4 sm:p-6 space-y-4">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <h3 className="text-lg sm:text-xl font-semibold text-zinc-900">
+                  {RESUME_DATA.name}
+                </h3>
+                <span className="text-[11px] font-semibold px-3 py-1 rounded-full bg-gradient-to-r from-pink-600 to-rose-500 text-white">
+                  {RESUME_DATA.title}
+                </span>
+              </div>
+
+              <p className="text-sm text-zinc-600 leading-relaxed">{RESUME_DATA.summary}</p>
+
+              <div className="grid grid-cols-3 gap-2 py-3 border-y border-pink-100 text-center">
+                <div>
+                  <p className="text-xl font-bold text-pink-600">35+</p>
+                  <p className="text-[11px] text-zinc-600">AI Tools</p>
+                </div>
+                <div>
+                  <p className="text-xl font-bold text-zinc-900">8.19</p>
+                  <p className="text-[11px] text-zinc-600">BCA CGPA</p>
+                </div>
+                <div>
+                  <p className="text-xl font-bold text-rose-500">2025</p>
+                  <p className="text-[11px] text-zinc-600">3 Certs</p>
+                </div>
+              </div>
+
+              <div>
+                <p className="text-[11px] font-semibold uppercase tracking-wider text-pink-700 mb-2 flex items-center gap-1.5">
+                  <Sparkles className="w-3.5 h-3.5" />
+                  Personal Skills &amp; Strengths
+                </p>
+                <div className="flex flex-wrap gap-1.5">
+                  {RESUME_DATA.personalStrengths.map((strength) => (
+                    <span
+                      key={strength}
+                      className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-pink-50 text-pink-800 border border-pink-200 text-xs font-medium"
+                    >
+                      <Check className="w-3 h-3 text-pink-600 shrink-0" />
+                      <span>{strength}</span>
+                    </span>
+                  ))}
+                </div>
+              </div>
+
+              <div>
+                <p className="text-[11px] font-semibold uppercase tracking-wider text-pink-700 mb-2 flex items-center gap-1.5">
+                  <Heart className="w-3.5 h-3.5" />
+                  Interests
+                </p>
+                <div className="flex flex-wrap gap-1.5">
+                  {RESUME_DATA.interests.map((interest, idx) => {
+                    const IconComponent = INTEREST_ICONS[idx % INTEREST_ICONS.length];
+                    return (
+                      <span
+                        key={interest}
+                        className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#FFF5F8] border border-pink-200/70 text-xs font-medium text-zinc-800"
+                      >
+                        <IconComponent className="w-3 h-3 text-pink-600 shrink-0" />
+                        <span>{interest}</span>
+                      </span>
+                    );
+                  })}
+                </div>
+              </div>
+            </div>
+
+            {/* Desktop Two-Column Bento Layout (lg+) */}
+            <div className="hidden lg:grid lg:grid-cols-12 gap-6">
               {/* Left Column: Summary Card + Soft Pink Highlight Quote */}
               <div className="lg:col-span-7 rounded-3xl bg-white border border-pink-200/70 shadow-[0_10px_40px_-15px_rgba(219,39,119,0.12)] hover:-translate-y-1 hover:border-pink-400 transition-all duration-300 p-6 sm:p-8 flex flex-col justify-between gap-6">
                 <div>
@@ -509,7 +585,7 @@ export default function App() {
         {/* 2. Work Experience (#experience) — Soft Blush Tint */}
         <section
           id="experience"
-          className="relative overflow-hidden bg-[#FFF5F8] scroll-mt-24 pt-24 sm:pt-28 pb-20 sm:pb-28 px-5 sm:px-8 border-t border-pink-200/60"
+          className="relative overflow-hidden bg-[#FFF5F8] scroll-mt-20 sm:scroll-mt-24 py-10 px-4 sm:py-20 sm:px-8 border-t border-pink-200/60"
         >
           <div
             aria-hidden="true"
@@ -517,51 +593,51 @@ export default function App() {
           />
 
           <div className="max-w-6xl mx-auto relative">
-            <div className="mb-12">
-              <span className="inline-flex items-center gap-2 bg-pink-100/80 text-pink-700 border border-pink-200 rounded-full px-3.5 py-1 text-xs font-semibold uppercase tracking-wider mb-4">
+            <div className="mb-6 sm:mb-12">
+              <span className="inline-flex items-center gap-2 bg-pink-100/80 text-pink-700 border border-pink-200 rounded-full px-3.5 py-1 text-xs font-semibold uppercase tracking-wider mb-3 sm:mb-4">
                 <Briefcase className="w-3.5 h-3.5" />
                 02 / Career History
               </span>
-              <h2 className="text-3xl sm:text-4xl lg:text-5xl font-semibold tracking-tight text-zinc-900">
+              <h2 className="text-2xl sm:text-4xl lg:text-5xl font-semibold tracking-tight text-zinc-900">
                 <span className="font-playfair italic font-normal text-pink-600">Work</span>{' '}
                 Experience
               </h2>
             </div>
 
-            <div className="space-y-6">
+            <div className="space-y-4 sm:space-y-6">
               {RESUME_DATA.experience.map((exp) => (
                 <article
                   key={`${exp.company}-${exp.duration}`}
-                  className="rounded-3xl bg-white border border-pink-200/70 border-l-4 border-l-pink-600 shadow-[0_10px_40px_-15px_rgba(219,39,119,0.12)] hover:-translate-y-1 hover:border-pink-400 transition-all duration-300 p-6 sm:p-10"
+                  className="rounded-2xl sm:rounded-3xl bg-white border border-pink-200/70 border-l-4 border-l-pink-600 shadow-[0_10px_40px_-15px_rgba(219,39,119,0.12)] hover:-translate-y-1 hover:border-pink-400 transition-all duration-300 p-4 sm:p-6 lg:p-10"
                 >
-                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-pink-100">
+                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4 pb-4 sm:pb-6 border-b border-pink-100">
                     <div>
-                      <h3 className="text-xl sm:text-2xl font-semibold text-zinc-900">
+                      <h3 className="text-lg sm:text-2xl font-semibold text-zinc-900">
                         {exp.role}
                       </h3>
-                      <div className="mt-2 inline-flex flex-wrap items-center gap-2">
-                        <span className="px-3 py-1 rounded-full bg-pink-50 border border-pink-200 text-sm font-semibold text-pink-700">
+                      <div className="mt-1.5 sm:mt-2 inline-flex flex-wrap items-center gap-2">
+                        <span className="px-3 py-1 rounded-full bg-pink-50 border border-pink-200 text-xs sm:text-sm font-semibold text-pink-700">
                           {exp.company}, {exp.location}
                         </span>
                       </div>
                     </div>
-                    <span className="inline-flex items-center px-4 py-1.5 rounded-full bg-gradient-to-r from-pink-600 to-rose-500 text-white text-xs sm:text-sm font-semibold shadow-sm shadow-pink-500/20 w-fit">
+                    <span className="inline-flex items-center px-3.5 py-1 sm:px-4 sm:py-1.5 rounded-full bg-gradient-to-r from-pink-600 to-rose-500 text-white text-xs sm:text-sm font-semibold shadow-sm shadow-pink-500/20 w-fit">
                       {exp.duration}
                     </span>
                   </div>
 
-                  <div className="mt-6">
-                    <p className="text-xs font-semibold uppercase tracking-[0.16em] text-pink-700 mb-4">
+                  <div className="mt-4 sm:mt-6">
+                    <p className="text-[11px] sm:text-xs font-semibold uppercase tracking-[0.16em] text-pink-700 mb-3 sm:mb-4">
                       Key Responsibilities &amp; Impact
                     </p>
-                    <ul className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <ul className="grid grid-cols-1 xs:grid-cols-2 gap-2.5 sm:gap-4">
                       {exp.highlights.map((point, idx) => (
                         <li
                           key={idx}
-                          className="rounded-2xl bg-[#FFFDFD] border border-pink-200/60 p-4 sm:p-5 text-base text-zinc-700 leading-relaxed flex items-start gap-3"
+                          className="rounded-xl sm:rounded-2xl bg-[#FFFDFD] border border-pink-200/60 p-3 sm:p-5 text-xs sm:text-base text-zinc-700 leading-relaxed flex items-start gap-2.5 sm:gap-3"
                         >
-                          <span className="mt-0.5 w-6 h-6 rounded-full bg-pink-100 text-pink-600 flex items-center justify-center shrink-0">
-                            <Sparkles className="w-3.5 h-3.5" />
+                          <span className="mt-0.5 w-5 h-5 sm:w-6 sm:h-6 rounded-full bg-pink-100 text-pink-600 flex items-center justify-center shrink-0">
+                            <Sparkles className="w-3 h-3 sm:w-3.5 sm:h-3.5" />
                           </span>
                           <span>{point}</span>
                         </li>
@@ -574,10 +650,10 @@ export default function App() {
           </div>
         </section>
 
-        {/* 3. Featured Projects (#projects) — Warm Crisp White */}
+        {/* 3. My Client Work (#projects) — Warm Crisp White */}
         <section
           id="projects"
-          className="relative overflow-hidden bg-[#FFFDFD] scroll-mt-24 pt-24 sm:pt-28 pb-20 sm:pb-28 px-5 sm:px-8 border-t border-pink-100"
+          className="relative overflow-hidden bg-[#FFFDFD] scroll-mt-20 sm:scroll-mt-24 py-10 px-4 sm:py-20 sm:px-8 border-t border-pink-100"
         >
           <div
             aria-hidden="true"
@@ -585,18 +661,18 @@ export default function App() {
           />
 
           <div className="max-w-6xl mx-auto relative">
-            <div className="mb-12">
-              <span className="inline-flex items-center gap-2 bg-pink-100/80 text-pink-700 border border-pink-200 rounded-full px-3.5 py-1 text-xs font-semibold uppercase tracking-wider mb-4">
+            <div className="mb-6 sm:mb-12">
+              <span className="inline-flex items-center gap-2 bg-pink-100/80 text-pink-700 border border-pink-200 rounded-full px-3.5 py-1 text-xs font-semibold uppercase tracking-wider mb-3 sm:mb-4">
                 <Layers className="w-3.5 h-3.5" />
                 03 / PROVEN TRACK RECORD
               </span>
-              <h2 className="text-3xl sm:text-4xl lg:text-5xl font-semibold tracking-tight text-zinc-900">
+              <h2 className="text-2xl sm:text-4xl lg:text-5xl font-semibold tracking-tight text-zinc-900">
                 <span className="font-playfair italic font-normal text-pink-600">My Client</span>{' '}
                 Work
               </h2>
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-6">
               {RESUME_DATA.projects.map((project, index) => {
                 const isInteractive = Boolean(project.modalType);
                 return (
@@ -615,7 +691,7 @@ export default function App() {
                         openModal(project.modalType);
                       }
                     }}
-                    className={`relative overflow-hidden rounded-3xl bg-white border border-pink-200/70 shadow-[0_10px_40px_-15px_rgba(219,39,119,0.12)] hover:-translate-y-1 hover:border-pink-400 transition-all duration-300 p-6 sm:p-7 flex flex-col justify-between ${
+                    className={`relative overflow-hidden rounded-2xl sm:rounded-3xl bg-white border border-pink-200/70 shadow-[0_10px_40px_-15px_rgba(219,39,119,0.12)] hover:-translate-y-1 hover:border-pink-400 transition-all duration-300 p-4 sm:p-6 lg:p-7 flex flex-col justify-between ${
                       isInteractive
                         ? 'cursor-pointer focus:outline-none focus:ring-2 focus:ring-pink-500 focus:ring-offset-2'
                         : ''
@@ -628,21 +704,21 @@ export default function App() {
                     />
 
                     <div>
-                      <div className="flex items-center justify-between gap-2 mt-1 mb-5">
-                        <span className="text-xs font-semibold px-3 py-1 rounded-full bg-pink-50 border border-pink-200 text-pink-700">
+                      <div className="flex items-center justify-between gap-2 mt-1 mb-3 sm:mb-5">
+                        <span className="text-[11px] sm:text-xs font-semibold px-2.5 sm:px-3 py-1 rounded-full bg-pink-50 border border-pink-200 text-pink-700">
                           {project.category}
                         </span>
-                        <span className="font-playfair italic text-xl font-semibold text-pink-500">
+                        <span className="font-playfair italic text-lg sm:text-xl font-semibold text-pink-500">
                           0{index + 1}
                         </span>
                       </div>
 
-                      <h3 className="text-lg sm:text-xl font-semibold text-zinc-900 leading-snug mb-4">
+                      <h3 className="text-base sm:text-xl font-semibold text-zinc-900 leading-snug mb-2.5 sm:mb-4">
                         {project.title}
                       </h3>
 
                       {project.techStack && (
-                        <div className="mb-4 rounded-2xl bg-[#FFF5F8] border border-pink-200/70 p-3.5 text-sm text-zinc-700 space-y-1">
+                        <div className="mb-3 sm:mb-4 rounded-xl sm:rounded-2xl bg-[#FFF5F8] border border-pink-200/70 p-3 sm:p-3.5 text-xs sm:text-sm text-zinc-700 space-y-1">
                           <p>
                             <span className="font-semibold text-pink-700">Backend:</span>{' '}
                             {project.techStack.backend}
@@ -658,22 +734,22 @@ export default function App() {
                         </div>
                       )}
 
-                      <ul className="space-y-2.5 text-base text-zinc-600 leading-relaxed">
+                      <ul className="space-y-2 text-sm sm:text-base text-zinc-600 leading-relaxed">
                         {project.summary.map((line, i) => (
-                          <li key={i} className="flex items-start gap-2.5">
-                            <span className="mt-2.5 w-1.5 h-1.5 rounded-full bg-pink-500 shrink-0" />
+                          <li key={i} className="flex items-start gap-2">
+                            <span className="mt-2 w-1.5 h-1.5 rounded-full bg-pink-500 shrink-0" />
                             <span>{line}</span>
                           </li>
                         ))}
                       </ul>
                     </div>
 
-                    <div className="mt-6 pt-5 border-t border-pink-100 flex flex-col gap-4">
-                      <div className="flex flex-wrap gap-2">
+                    <div className="mt-4 sm:mt-6 pt-4 sm:pt-5 border-t border-pink-100 flex flex-col gap-3 sm:gap-4">
+                      <div className="flex flex-wrap gap-1.5 sm:gap-2">
                         {project.tags.map((tag) => (
                           <span
                             key={tag}
-                            className="px-2.5 py-1 rounded-full bg-pink-50 border border-pink-200/80 text-xs font-medium text-pink-800"
+                            className="px-2.5 py-0.5 sm:py-1 rounded-full bg-pink-50 border border-pink-200/80 text-[11px] sm:text-xs font-medium text-pink-800"
                           >
                             {tag}
                           </span>
@@ -681,8 +757,8 @@ export default function App() {
                       </div>
 
                       {project.actionLabel && (
-                        <div className="pt-1">
-                          <span className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-full bg-gradient-to-r from-pink-600 to-rose-500 text-white text-xs sm:text-sm font-semibold shadow-sm shadow-pink-500/20 hover:from-pink-700 hover:to-rose-600 transition-all cursor-pointer">
+                        <div>
+                          <span className="w-full inline-flex items-center justify-center gap-2 px-4 py-2 sm:py-2.5 rounded-full bg-gradient-to-r from-pink-600 to-rose-500 text-white text-xs sm:text-sm font-semibold shadow-sm shadow-pink-500/20 hover:from-pink-700 hover:to-rose-600 transition-all cursor-pointer">
                             {project.modalType === 'instagram' ? (
                               <Instagram className="w-4 h-4 shrink-0" />
                             ) : (
@@ -703,7 +779,7 @@ export default function App() {
         {/* 4. Skills, Tools, Courses & Achievements (#skills) — Soft Blush Tint */}
         <section
           id="skills"
-          className="relative overflow-hidden bg-[#FFF5F8] scroll-mt-24 pt-24 sm:pt-28 pb-20 sm:pb-28 px-5 sm:px-8 border-t border-pink-200/60"
+          className="relative overflow-hidden bg-[#FFF5F8] scroll-mt-20 sm:scroll-mt-24 py-10 px-4 sm:py-20 sm:px-8 border-t border-pink-200/60"
         >
           <div
             aria-hidden="true"
@@ -711,18 +787,174 @@ export default function App() {
           />
 
           <div className="max-w-6xl mx-auto relative">
-            <div className="mb-12">
-              <span className="inline-flex items-center gap-2 bg-pink-100/80 text-pink-700 border border-pink-200 rounded-full px-3.5 py-1 text-xs font-semibold uppercase tracking-wider mb-4">
+            <div className="mb-5 sm:mb-12">
+              <span className="inline-flex items-center gap-2 bg-pink-100/80 text-pink-700 border border-pink-200 rounded-full px-3.5 py-1 text-xs font-semibold uppercase tracking-wider mb-3 sm:mb-4">
                 <Wrench className="w-3.5 h-3.5" />
                 04 / Capabilities &amp; Credentials
               </span>
-              <h2 className="text-3xl sm:text-4xl lg:text-5xl font-semibold tracking-tight text-zinc-900">
+              <h2 className="text-2xl sm:text-4xl lg:text-5xl font-semibold tracking-tight text-zinc-900">
                 <span className="font-playfair italic font-normal text-pink-600">Skills &amp;</span>{' '}
                 Credentials
               </h2>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-6">
+            {/* Mobile Category Switcher Pill Bar (< md) */}
+            <div className="md:hidden mb-4">
+              <div
+                role="tablist"
+                aria-label="Skills and credentials categories"
+                className="grid grid-cols-3 gap-1.5 p-1.5 rounded-2xl bg-white border border-pink-200/80 shadow-sm mb-4"
+              >
+                <button
+                  type="button"
+                  role="tab"
+                  aria-selected={mobileSkillTab === 'skills'}
+                  onClick={() => setMobileSkillTab('skills')}
+                  className={`py-2 px-2 rounded-xl text-xs font-semibold transition-all ${
+                    mobileSkillTab === 'skills'
+                      ? 'bg-gradient-to-r from-pink-600 to-rose-500 text-white shadow-sm'
+                      : 'text-zinc-700 hover:bg-pink-50'
+                  }`}
+                >
+                  Skills
+                </button>
+                <button
+                  type="button"
+                  role="tab"
+                  aria-selected={mobileSkillTab === 'tools'}
+                  onClick={() => setMobileSkillTab('tools')}
+                  className={`py-2 px-2 rounded-xl text-xs font-semibold transition-all ${
+                    mobileSkillTab === 'tools'
+                      ? 'bg-gradient-to-r from-pink-600 to-rose-500 text-white shadow-sm'
+                      : 'text-zinc-700 hover:bg-pink-50'
+                  }`}
+                >
+                  Tools
+                </button>
+                <button
+                  type="button"
+                  role="tab"
+                  aria-selected={mobileSkillTab === 'credentials'}
+                  onClick={() => setMobileSkillTab('credentials')}
+                  className={`py-2 px-1.5 rounded-xl text-[11px] font-semibold transition-all truncate ${
+                    mobileSkillTab === 'credentials'
+                      ? 'bg-gradient-to-r from-pink-600 to-rose-500 text-white shadow-sm'
+                      : 'text-zinc-700 hover:bg-pink-50'
+                  }`}
+                >
+                  Courses &amp; Awards
+                </button>
+              </div>
+
+              {mobileSkillTab === 'skills' && (
+                <div className="rounded-2xl bg-white border border-pink-200/70 shadow-sm p-4 space-y-4">
+                  <div>
+                    <h3 className="text-sm font-semibold text-zinc-900 mb-2.5">
+                      Digital Marketing Skills
+                    </h3>
+                    <div className="flex flex-wrap gap-1.5">
+                      {RESUME_DATA.skills.digitalMarketing.map((skill) => (
+                        <span
+                          key={skill}
+                          className="px-3 py-1 rounded-full bg-pink-50 text-pink-800 border border-pink-200 text-xs font-medium"
+                        >
+                          {skill}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+                  <div className="pt-3 border-t border-pink-100">
+                    <h3 className="text-sm font-semibold text-zinc-900 mb-2.5 flex items-center gap-2">
+                      <Code2 className="w-4 h-4 text-pink-600" />
+                      Programming &amp; Web Technologies
+                    </h3>
+                    <div className="flex flex-wrap gap-1.5">
+                      {RESUME_DATA.skills.programmingAndWeb.map((tech) => (
+                        <span
+                          key={tech}
+                          className="px-3 py-1 rounded-full bg-pink-50 text-pink-800 border border-pink-200 text-xs font-medium"
+                        >
+                          {tech}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+              )}
+
+              {mobileSkillTab === 'tools' && (
+                <div className="rounded-2xl bg-white border border-pink-200/70 shadow-sm p-4">
+                  <div className="flex items-center justify-between gap-2 mb-3">
+                    <h3 className="text-sm font-semibold text-zinc-900 flex items-center gap-2">
+                      <Wrench className="w-4 h-4 text-pink-600" />
+                      Tools &amp; AI Platforms
+                    </h3>
+                    <span className="px-2.5 py-0.5 rounded-full bg-gradient-to-r from-pink-600 to-rose-500 text-white text-[11px] font-semibold">
+                      35+ AI Tools
+                    </span>
+                  </div>
+                  <div className="flex flex-wrap gap-2">
+                    {RESUME_DATA.skills.tools.map((tool) => {
+                      const isAITools = tool === '35+ AI Tools';
+                      return (
+                        <span
+                          key={tool}
+                          className={`px-3 py-1.5 rounded-full text-xs font-medium ${
+                            isAITools
+                              ? 'bg-gradient-to-r from-pink-600 to-rose-500 text-white'
+                              : 'bg-pink-50 text-pink-800 border border-pink-200'
+                          }`}
+                        >
+                          {tool}
+                        </span>
+                      );
+                    })}
+                  </div>
+                </div>
+              )}
+
+              {mobileSkillTab === 'credentials' && (
+                <div className="rounded-2xl bg-white border border-pink-200/70 shadow-sm p-4 space-y-4">
+                  <div>
+                    <h3 className="text-sm font-semibold text-zinc-900 mb-2.5 flex items-center gap-2">
+                      <BookOpen className="w-4 h-4 text-pink-600" />
+                      Courses Completed (2025)
+                    </h3>
+                    <ul className="space-y-2">
+                      {RESUME_DATA.skills.courses.map((course) => (
+                        <li
+                          key={course}
+                          className="rounded-xl bg-[#FFFDFD] border border-pink-200/70 p-2.5 text-xs text-zinc-700 flex items-start gap-2"
+                        >
+                          <Award className="w-4 h-4 text-rose-500 shrink-0 mt-0.5" />
+                          <span>{course}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                  <div className="pt-3 border-t border-pink-100">
+                    <h3 className="text-sm font-semibold text-zinc-900 mb-2.5 flex items-center gap-2">
+                      <Trophy className="w-4 h-4 text-pink-600" />
+                      Achievements
+                    </h3>
+                    <ul className="space-y-2">
+                      {RESUME_DATA.skills.achievements.map((achievement) => (
+                        <li
+                          key={achievement}
+                          className="rounded-xl bg-[#FFFDFD] border border-pink-200/70 p-2.5 text-xs text-zinc-700 flex items-start gap-2"
+                        >
+                          <Trophy className="w-4 h-4 text-pink-600 shrink-0 mt-0.5" />
+                          <span>{achievement}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                </div>
+              )}
+            </div>
+
+            {/* Desktop & Tablet Full Grid (md+) */}
+            <div className="hidden md:grid md:grid-cols-2 lg:grid-cols-12 gap-6">
               {/* Digital Marketing Skills */}
               <div className="md:col-span-2 lg:col-span-7 rounded-3xl bg-white border border-pink-200/70 shadow-[0_10px_40px_-15px_rgba(219,39,119,0.12)] hover:-translate-y-1 hover:border-pink-400 transition-all duration-300 p-6 sm:p-8">
                 <h3 className="text-lg font-semibold text-zinc-900 mb-5">
@@ -839,45 +1071,45 @@ export default function App() {
         {/* 5. Academic Journey (#education) — Warm Crisp White */}
         <section
           id="education"
-          className="relative overflow-hidden bg-[#FFFDFD] scroll-mt-24 pt-24 sm:pt-28 pb-20 sm:pb-28 px-5 sm:px-8 border-t border-pink-100"
+          className="relative overflow-hidden bg-[#FFFDFD] scroll-mt-20 sm:scroll-mt-24 py-10 px-4 sm:py-20 sm:px-8 border-t border-pink-100"
         >
           <div className="max-w-6xl mx-auto relative">
-            <div className="mb-12">
-              <span className="inline-flex items-center gap-2 bg-pink-100/80 text-pink-700 border border-pink-200 rounded-full px-3.5 py-1 text-xs font-semibold uppercase tracking-wider mb-4">
+            <div className="mb-6 sm:mb-12">
+              <span className="inline-flex items-center gap-2 bg-pink-100/80 text-pink-700 border border-pink-200 rounded-full px-3.5 py-1 text-xs font-semibold uppercase tracking-wider mb-3 sm:mb-4">
                 <GraduationCap className="w-3.5 h-3.5" />
                 05 / Education Timeline
               </span>
-              <h2 className="text-3xl sm:text-4xl lg:text-5xl font-semibold tracking-tight text-zinc-900">
+              <h2 className="text-2xl sm:text-4xl lg:text-5xl font-semibold tracking-tight text-zinc-900">
                 <span className="font-playfair italic font-normal text-pink-600">Academic</span>{' '}
                 Journey
               </h2>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-6">
               {RESUME_DATA.education.map((edu, index) => (
                 <article
                   key={edu.degree}
-                  className="rounded-3xl bg-white border border-pink-200/70 shadow-[0_10px_40px_-15px_rgba(219,39,119,0.12)] hover:-translate-y-1 hover:border-pink-400 transition-all duration-300 p-6 sm:p-7 flex flex-col justify-between gap-6"
+                  className="rounded-2xl sm:rounded-3xl bg-white border border-pink-200/70 shadow-[0_10px_40px_-15px_rgba(219,39,119,0.12)] hover:-translate-y-1 hover:border-pink-400 transition-all duration-300 p-4 sm:p-6 lg:p-7 flex flex-col justify-between gap-4 sm:gap-6"
                 >
                   <div>
-                    <div className="flex items-center justify-between gap-2 mb-4">
-                      <span className="text-xs font-semibold uppercase tracking-wider text-pink-700 bg-pink-50 border border-pink-200 px-3 py-1 rounded-full">
+                    <div className="flex items-center justify-between gap-2 mb-3 sm:mb-4">
+                      <span className="text-[11px] sm:text-xs font-semibold uppercase tracking-wider text-pink-700 bg-pink-50 border border-pink-200 px-2.5 sm:px-3 py-1 rounded-full">
                         {edu.period}
                       </span>
-                      <span className="font-playfair italic text-lg font-semibold text-pink-400">
+                      <span className="font-playfair italic text-base sm:text-lg font-semibold text-pink-400">
                         0{index + 1}
                       </span>
                     </div>
-                    <h3 className="text-lg sm:text-xl font-semibold text-zinc-900 leading-snug">
+                    <h3 className="text-base sm:text-xl font-semibold text-zinc-900 leading-snug">
                       {edu.degree}
                     </h3>
-                    <p className="text-base text-zinc-600 mt-2 leading-relaxed">
+                    <p className="text-xs sm:text-base text-zinc-600 mt-1.5 sm:mt-2 leading-relaxed">
                       {edu.institution}
                     </p>
                   </div>
 
-                  <div className="pt-4 border-t border-pink-100">
-                    <span className="inline-flex items-center px-4 py-1.5 rounded-full bg-gradient-to-r from-pink-600 to-rose-500 text-white text-sm font-semibold shadow-sm shadow-pink-500/20">
+                  <div className="pt-3 sm:pt-4 border-t border-pink-100">
+                    <span className="inline-flex items-center px-3.5 py-1 sm:px-4 sm:py-1.5 rounded-full bg-gradient-to-r from-pink-600 to-rose-500 text-white text-xs sm:text-sm font-semibold shadow-sm shadow-pink-500/20">
                       {edu.scoreLabel}: {edu.scoreValue}
                     </span>
                   </div>
@@ -890,154 +1122,154 @@ export default function App() {
         {/* 6. Contact (#contact) — Soft Blush Tint */}
         <section
           id="contact"
-          className="relative overflow-hidden bg-[#FFF5F8] scroll-mt-24 pt-24 sm:pt-28 pb-20 sm:pb-28 px-5 sm:px-8 border-t border-pink-200/60"
+          className="relative overflow-hidden bg-[#FFF5F8] scroll-mt-20 sm:scroll-mt-24 py-10 px-4 sm:py-20 sm:px-8 border-t border-pink-200/60"
         >
           <div className="max-w-6xl mx-auto relative">
-            <div className="rounded-3xl bg-gradient-to-br from-pink-50 via-rose-50 to-white border border-pink-200 shadow-[0_16px_50px_-18px_rgba(219,39,119,0.18)] p-6 sm:p-10 lg:p-12">
-              <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+            <div className="rounded-2xl sm:rounded-3xl bg-gradient-to-br from-pink-50 via-rose-50 to-white border border-pink-200 shadow-[0_16px_50px_-18px_rgba(219,39,119,0.18)] p-4 sm:p-8 lg:p-12">
+              <div className="flex flex-col md:flex-row md:items-end justify-between gap-3 sm:gap-6 mb-5 sm:mb-10">
                 <div>
-                  <span className="inline-flex items-center gap-2 bg-pink-100/80 text-pink-700 border border-pink-200 rounded-full px-3.5 py-1 text-xs font-semibold uppercase tracking-wider mb-4">
+                  <span className="inline-flex items-center gap-2 bg-pink-100/80 text-pink-700 border border-pink-200 rounded-full px-3.5 py-1 text-xs font-semibold uppercase tracking-wider mb-3 sm:mb-4">
                     <Mail className="w-3.5 h-3.5" />
                     06 / Get In Touch
                   </span>
-                  <h2 className="text-3xl sm:text-4xl lg:text-5xl font-semibold tracking-tight text-zinc-900">
+                  <h2 className="text-2xl sm:text-4xl lg:text-5xl font-semibold tracking-tight text-zinc-900">
                     <span className="font-playfair italic font-normal text-pink-600">
                       Let&apos;s
                     </span>{' '}
                     Connect
                   </h2>
                 </div>
-                <p className="text-base text-zinc-600 max-w-md leading-relaxed">
+                <p className="text-xs sm:text-base text-zinc-600 max-w-md leading-relaxed">
                   Open to Digital Marketing Specialist, Performance Marketing, SEO, and Growth
                   opportunities. Connect directly below.
                 </p>
               </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+              <div className="grid grid-cols-2 gap-2.5 sm:gap-4 lg:grid-cols-4">
                 {/* Phone */}
-                <div className="rounded-2xl bg-white border border-pink-200/80 p-5 sm:p-6 flex flex-col justify-between gap-5 shadow-sm hover:-translate-y-1 hover:border-pink-400 transition-all duration-300">
+                <div className="rounded-xl sm:rounded-2xl bg-white border border-pink-200/80 p-3 sm:p-6 flex flex-col justify-between gap-3 sm:gap-5 shadow-sm hover:-translate-y-1 hover:border-pink-400 transition-all duration-300">
                   <div>
-                    <div className="flex items-center justify-between mb-3">
-                      <div className="w-9 h-9 rounded-xl bg-pink-100 text-pink-600 flex items-center justify-center">
-                        <Phone className="w-4 h-4" />
+                    <div className="flex items-center justify-between mb-2 sm:mb-3">
+                      <div className="w-7 h-7 sm:w-9 sm:h-9 rounded-lg sm:rounded-xl bg-pink-100 text-pink-600 flex items-center justify-center">
+                        <Phone className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
                       </div>
                       <button
                         type="button"
                         onClick={() => handleCopy('phone number', RESUME_DATA.contact.phoneDisplay)}
                         aria-label="Copy phone number"
-                        className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-pink-50 text-xs font-medium text-pink-700 hover:bg-pink-100 transition-colors"
+                        className="inline-flex items-center gap-1 px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-full bg-pink-50 text-[11px] sm:text-xs font-medium text-pink-700 hover:bg-pink-100 transition-colors"
                       >
                         {copiedField === 'phone number' ? (
                           <>
-                            <Check className="w-3.5 h-3.5" />
+                            <Check className="w-3 h-3 sm:w-3.5 sm:h-3.5" />
                             <span>Copied</span>
                           </>
                         ) : (
                           <>
-                            <Copy className="w-3.5 h-3.5" />
+                            <Copy className="w-3 h-3 sm:w-3.5 sm:h-3.5" />
                             <span>Copy</span>
                           </>
                         )}
                       </button>
                     </div>
-                    <p className="text-xs font-semibold uppercase tracking-[0.14em] text-zinc-500 mb-1">
+                    <p className="text-[10px] sm:text-xs font-semibold uppercase tracking-[0.14em] text-zinc-500 mb-0.5 sm:mb-1">
                       Phone
                     </p>
                     <a
                       href={RESUME_DATA.contact.phoneHref}
-                      className="text-base font-semibold text-zinc-900 hover:text-pink-600 transition-colors break-all"
+                      className="text-xs sm:text-base font-semibold text-zinc-900 hover:text-pink-600 transition-colors break-all"
                     >
                       {RESUME_DATA.contact.phoneDisplay}
                     </a>
                   </div>
                   <a
                     href={RESUME_DATA.contact.phoneHref}
-                    className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-full bg-gradient-to-r from-pink-600 to-rose-500 text-white text-xs sm:text-sm font-semibold hover:from-pink-700 hover:to-rose-600 transition-all"
+                    className="w-full inline-flex items-center justify-center gap-1.5 px-3 py-2 sm:px-4 sm:py-2.5 rounded-full bg-gradient-to-r from-pink-600 to-rose-500 text-white text-[11px] sm:text-sm font-semibold hover:from-pink-700 hover:to-rose-600 transition-all"
                   >
-                    <span>Call Directly</span>
-                    <ExternalLink className="w-3.5 h-3.5" />
+                    <span>Call</span>
+                    <ExternalLink className="w-3 h-3 sm:w-3.5 sm:h-3.5" />
                   </a>
                 </div>
 
                 {/* Email */}
-                <div className="rounded-2xl bg-white border border-pink-200/80 p-5 sm:p-6 flex flex-col justify-between gap-5 shadow-sm hover:-translate-y-1 hover:border-pink-400 transition-all duration-300">
+                <div className="rounded-xl sm:rounded-2xl bg-white border border-pink-200/80 p-3 sm:p-6 flex flex-col justify-between gap-3 sm:gap-5 shadow-sm hover:-translate-y-1 hover:border-pink-400 transition-all duration-300">
                   <div>
-                    <div className="flex items-center justify-between mb-3">
-                      <div className="w-9 h-9 rounded-xl bg-pink-100 text-pink-600 flex items-center justify-center">
-                        <Mail className="w-4 h-4" />
+                    <div className="flex items-center justify-between mb-2 sm:mb-3">
+                      <div className="w-7 h-7 sm:w-9 sm:h-9 rounded-lg sm:rounded-xl bg-pink-100 text-pink-600 flex items-center justify-center">
+                        <Mail className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
                       </div>
                       <button
                         type="button"
                         onClick={() => handleCopy('email', RESUME_DATA.contact.email)}
                         aria-label="Copy email address"
-                        className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-pink-50 text-xs font-medium text-pink-700 hover:bg-pink-100 transition-colors"
+                        className="inline-flex items-center gap-1 px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-full bg-pink-50 text-[11px] sm:text-xs font-medium text-pink-700 hover:bg-pink-100 transition-colors"
                       >
                         {copiedField === 'email' ? (
                           <>
-                            <Check className="w-3.5 h-3.5" />
+                            <Check className="w-3 h-3 sm:w-3.5 sm:h-3.5" />
                             <span>Copied</span>
                           </>
                         ) : (
                           <>
-                            <Copy className="w-3.5 h-3.5" />
+                            <Copy className="w-3 h-3 sm:w-3.5 sm:h-3.5" />
                             <span>Copy</span>
                           </>
                         )}
                       </button>
                     </div>
-                    <p className="text-xs font-semibold uppercase tracking-[0.14em] text-zinc-500 mb-1">
+                    <p className="text-[10px] sm:text-xs font-semibold uppercase tracking-[0.14em] text-zinc-500 mb-0.5 sm:mb-1">
                       Email
                     </p>
                     <a
                       href={RESUME_DATA.contact.emailHref}
-                      className="text-base font-semibold text-zinc-900 hover:text-pink-600 transition-colors break-all"
+                      className="text-xs sm:text-base font-semibold text-zinc-900 hover:text-pink-600 transition-colors break-all"
                     >
                       {RESUME_DATA.contact.email}
                     </a>
                   </div>
                   <a
                     href={RESUME_DATA.contact.emailHref}
-                    className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-full bg-gradient-to-r from-pink-600 to-rose-500 text-white text-xs sm:text-sm font-semibold hover:from-pink-700 hover:to-rose-600 transition-all"
+                    className="w-full inline-flex items-center justify-center gap-1.5 px-3 py-2 sm:px-4 sm:py-2.5 rounded-full bg-gradient-to-r from-pink-600 to-rose-500 text-white text-[11px] sm:text-sm font-semibold hover:from-pink-700 hover:to-rose-600 transition-all"
                   >
-                    <span>Send Email</span>
-                    <ExternalLink className="w-3.5 h-3.5" />
+                    <span>Email</span>
+                    <ExternalLink className="w-3 h-3 sm:w-3.5 sm:h-3.5" />
                   </a>
                 </div>
 
                 {/* LinkedIn */}
-                <div className="rounded-2xl bg-white border border-pink-200/80 p-5 sm:p-6 flex flex-col justify-between gap-5 shadow-sm hover:-translate-y-1 hover:border-pink-400 transition-all duration-300">
+                <div className="rounded-xl sm:rounded-2xl bg-white border border-pink-200/80 p-3 sm:p-6 flex flex-col justify-between gap-3 sm:gap-5 shadow-sm hover:-translate-y-1 hover:border-pink-400 transition-all duration-300">
                   <div>
-                    <div className="flex items-center justify-between mb-3">
-                      <div className="w-9 h-9 rounded-xl bg-pink-100 text-pink-600 flex items-center justify-center">
-                        <Linkedin className="w-4 h-4" />
+                    <div className="flex items-center justify-between mb-2 sm:mb-3">
+                      <div className="w-7 h-7 sm:w-9 sm:h-9 rounded-lg sm:rounded-xl bg-pink-100 text-pink-600 flex items-center justify-center">
+                        <Linkedin className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
                       </div>
                       <button
                         type="button"
                         onClick={() => handleCopy('LinkedIn URL', RESUME_DATA.contact.linkedinUrl)}
                         aria-label="Copy LinkedIn URL"
-                        className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-pink-50 text-xs font-medium text-pink-700 hover:bg-pink-100 transition-colors"
+                        className="inline-flex items-center gap-1 px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-full bg-pink-50 text-[11px] sm:text-xs font-medium text-pink-700 hover:bg-pink-100 transition-colors"
                       >
                         {copiedField === 'LinkedIn URL' ? (
                           <>
-                            <Check className="w-3.5 h-3.5" />
+                            <Check className="w-3 h-3 sm:w-3.5 sm:h-3.5" />
                             <span>Copied</span>
                           </>
                         ) : (
                           <>
-                            <Copy className="w-3.5 h-3.5" />
+                            <Copy className="w-3 h-3 sm:w-3.5 sm:h-3.5" />
                             <span>Copy</span>
                           </>
                         )}
                       </button>
                     </div>
-                    <p className="text-xs font-semibold uppercase tracking-[0.14em] text-zinc-500 mb-1">
+                    <p className="text-[10px] sm:text-xs font-semibold uppercase tracking-[0.14em] text-zinc-500 mb-0.5 sm:mb-1">
                       LinkedIn
                     </p>
                     <a
                       href={RESUME_DATA.contact.linkedinUrl}
                       target="_blank"
                       rel="noreferrer"
-                      className="text-sm font-semibold text-zinc-900 hover:text-pink-600 transition-colors break-all"
+                      className="text-[11px] sm:text-sm font-semibold text-zinc-900 hover:text-pink-600 transition-colors break-all"
                     >
                       {RESUME_DATA.contact.linkedinLabel}
                     </a>
@@ -1046,47 +1278,47 @@ export default function App() {
                     href={RESUME_DATA.contact.linkedinUrl}
                     target="_blank"
                     rel="noreferrer"
-                    className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-full bg-pink-50 border border-pink-200 text-pink-700 text-xs sm:text-sm font-semibold hover:bg-pink-600 hover:text-white hover:border-pink-600 transition-all"
+                    className="w-full inline-flex items-center justify-center gap-1.5 px-3 py-2 sm:px-4 sm:py-2.5 rounded-full bg-pink-50 border border-pink-200 text-pink-700 text-[11px] sm:text-sm font-semibold hover:bg-pink-600 hover:text-white hover:border-pink-600 transition-all"
                   >
-                    <span>View Profile</span>
-                    <ExternalLink className="w-3.5 h-3.5" />
+                    <span>Profile</span>
+                    <ExternalLink className="w-3 h-3 sm:w-3.5 sm:h-3.5" />
                   </a>
                 </div>
 
                 {/* Location */}
-                <div className="rounded-2xl bg-white border border-pink-200/80 p-5 sm:p-6 flex flex-col justify-between gap-5 shadow-sm hover:-translate-y-1 hover:border-pink-400 transition-all duration-300">
+                <div className="rounded-xl sm:rounded-2xl bg-white border border-pink-200/80 p-3 sm:p-6 flex flex-col justify-between gap-3 sm:gap-5 shadow-sm hover:-translate-y-1 hover:border-pink-400 transition-all duration-300">
                   <div>
-                    <div className="flex items-center justify-between mb-3">
-                      <div className="w-9 h-9 rounded-xl bg-pink-100 text-pink-600 flex items-center justify-center">
-                        <MapPin className="w-4 h-4" />
+                    <div className="flex items-center justify-between mb-2 sm:mb-3">
+                      <div className="w-7 h-7 sm:w-9 sm:h-9 rounded-lg sm:rounded-xl bg-pink-100 text-pink-600 flex items-center justify-center">
+                        <MapPin className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
                       </div>
                       <button
                         type="button"
                         onClick={() => handleCopy('location', RESUME_DATA.contact.location)}
                         aria-label="Copy location"
-                        className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-pink-50 text-xs font-medium text-pink-700 hover:bg-pink-100 transition-colors"
+                        className="inline-flex items-center gap-1 px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-full bg-pink-50 text-[11px] sm:text-xs font-medium text-pink-700 hover:bg-pink-100 transition-colors"
                       >
                         {copiedField === 'location' ? (
                           <>
-                            <Check className="w-3.5 h-3.5" />
+                            <Check className="w-3 h-3 sm:w-3.5 sm:h-3.5" />
                             <span>Copied</span>
                           </>
                         ) : (
                           <>
-                            <Copy className="w-3.5 h-3.5" />
+                            <Copy className="w-3 h-3 sm:w-3.5 sm:h-3.5" />
                             <span>Copy</span>
                           </>
                         )}
                       </button>
                     </div>
-                    <p className="text-xs font-semibold uppercase tracking-[0.14em] text-zinc-500 mb-1">
+                    <p className="text-[10px] sm:text-xs font-semibold uppercase tracking-[0.14em] text-zinc-500 mb-0.5 sm:mb-1">
                       Location
                     </p>
-                    <p className="text-sm font-semibold text-zinc-900 leading-relaxed">
+                    <p className="text-[11px] sm:text-sm font-semibold text-zinc-900 leading-snug sm:leading-relaxed">
                       {RESUME_DATA.contact.location}
                     </p>
                   </div>
-                  <span className="w-full text-center px-4 py-2.5 rounded-full bg-pink-50/70 border border-pink-200/70 text-xs sm:text-sm font-medium text-pink-800">
+                  <span className="w-full text-center px-2 py-2 sm:px-4 sm:py-2.5 rounded-full bg-pink-50/70 border border-pink-200/70 text-[11px] sm:text-sm font-medium text-pink-800">
                     Karnataka, India
                   </span>
                 </div>

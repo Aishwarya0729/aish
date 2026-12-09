@@ -74,7 +74,7 @@ export function RevealLayer({ image, cursorX, cursorY, radius }: RevealLayerProp
       />
       <div
         ref={revealRef}
-        className="absolute inset-0 bg-center bg-cover bg-no-repeat z-30 pointer-events-none"
+        className="absolute inset-0 bg-[center_18%] sm:bg-center bg-cover bg-no-repeat z-30 pointer-events-none"
         style={{
           backgroundImage: `url('${image}')`,
           maskSize: '100% 100%',
