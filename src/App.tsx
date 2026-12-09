@@ -402,7 +402,7 @@ export default function App() {
                 className="inline-flex items-center gap-2.5 px-5 sm:px-6 py-2.5 sm:py-3 rounded-full bg-gradient-to-r from-pink-600 to-rose-500 text-white text-sm sm:text-base font-semibold shadow-lg shadow-pink-500/25 hover:scale-[1.02] active:scale-[0.98] transition-all"
               >
                 <Sparkles className="w-4 h-4 shrink-0" />
-                <span>Explore Client Work</span>
+                <span>Explore My Work</span>
                 <ArrowDown className="w-4 h-4 shrink-0" />
               </button>
             </div>
@@ -650,7 +650,7 @@ export default function App() {
           </div>
         </section>
 
-        {/* 3. My Client Work (#projects) — Warm Crisp White */}
+        {/* 3. My Work (#projects) — Warm Crisp White */}
         <section
           id="projects"
           className="relative overflow-hidden bg-[#FFFDFD] scroll-mt-20 sm:scroll-mt-24 py-10 px-4 sm:py-20 sm:px-8 border-t border-pink-100"
@@ -667,8 +667,7 @@ export default function App() {
                 03 / PROVEN TRACK RECORD
               </span>
               <h2 className="text-2xl sm:text-4xl lg:text-5xl font-semibold tracking-tight text-zinc-900">
-                <span className="font-playfair italic font-normal text-pink-600">My Client</span>{' '}
-                Work
+                <span className="font-playfair italic font-normal text-pink-600">My</span> Work
               </h2>
             </div>
 
